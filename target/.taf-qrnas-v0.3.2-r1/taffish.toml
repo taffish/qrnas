@@ -1,0 +1,51 @@
+[package]
+name = "qrnas"
+kind = "tool"
+version = "0.3.2"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/qrnas"
+
+[command]
+name = "taf-qrnas"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/qrnas:0.3.2-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["structural-biology", "nucleic-acids", "structure-refinement", "molecular-modeling"]
+keywords = ["QRNAS", "QRNA", "RNA", "DNA", "nucleic acid", "structure refinement", "AMBER", "modified nucleotides", "PDB", "restraints"]
+description = "QRNAS 0.3.2 runtime for fine-grained RNA, DNA, hybrid, and modified-nucleotide structure refinement."
+
+[upstream]
+name = "QRNAS"
+type = "github"
+repo = "sunandanmukherjee/QRNAS"
+homepage = "https://genesilico.pl/index.php/software/stand-alone/qrnas"
+manual = "https://github.com/sunandanmukherjee/QRNAS/blob/v0.3.2/README.md"
+release_url = "https://github.com/sunandanmukherjee/QRNAS/releases/tag/v0.3.2"
+downloads = "https://github.com/sunandanmukherjee/QRNAS/archive/refs/tags/v0.3.2.tar.gz"
+version = "0.3.2"
+commit = "2cb1e0ddcfebbe9d649356d5e1ed34cfd553dccf"
+license = "GPL-3.0-or-later"
+description = "Fine-grained refinement of RNA, DNA, chimeric, hybrid, and modified-nucleotide three-dimensional structures."
+citation = "Stasiewicz J, Mukherjee S, Nithin C, Bujnicki JM. QRNAS: software tool for refinement of nucleic acid structures. BMC Structural Biology. 2019;19:5."
+doi = "10.1186/s12900-019-0103-1"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 120
+exist = ["QRNA"]
+test = ["/opt/qrnas/share/testdata/qrnas-smoke.sh identity", "/opt/qrnas/share/testdata/qrnas-smoke.sh refinement"]
