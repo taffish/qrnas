@@ -1,47 +1,33 @@
-# qrnas
+# QRNAS
 
-`qrnas` packages [QRNAS](https://github.com/sunandanmukherjee/QRNAS) for
-TAFFISH. QRNAS performs fine-grained energy minimization and restraint-guided
-refinement of nucleic-acid three-dimensional structures.
+QRNAS refines three-dimensional structures of RNA, DNA and nucleic acid hybrids.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `qrnas`
-- command: `taf-qrnas`
-- kind: `tool`
-- version: `0.3.2-r1`
-- container image: `ghcr.io/taffish/qrnas:0.3.2-r1`
-- default upstream command: `QRNA`
-- TAFFISH app license: Apache-2.0
-- upstream license: GPL-3.0-or-later
-- upstream release: `v0.3.2`
+**TAFFISH Tool** · `qrnas` · `0.3.2-r1` · [Upstream](https://genesilico.pl/index.php/software/stand-alone/qrnas) · [TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/)
 
-## What This App Packages
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-The image builds the official `v0.3.2` source as a portable static executable
-with pthread support and provides the upstream `QRNA` command. The complete
-version-matched QRNAS forcefield is installed under
-`/opt/qrnas/share/forcefield`, and the container sets `QRNAS_FF_DIR`
-automatically.
+## Installation
 
-The image also retains the upstream README, example configuration and
-restraints files, GPL license, source provenance, and verified source archive.
-No TAFFISH-specific analysis wrapper changes QRNAS arguments or outputs.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-## Scope
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-This app supports the upstream QRNAS feature surface:
+```sh
+taf update
+taf install qrnas 0.3.2-r1
+```
 
-- RNA, DNA, chimeric, and hybrid nucleic-acid PDB structures
-- the modified AMBER-derived forcefield, including upstream parameters for
-  107 modified nucleotides
-- default or configuration-file-driven minimization
-- explicit base-pair and distance restraints through a restraints file
-- dot-bracket secondary-structure restraints and PDB occupancy/B-factor based
-  positional restraints
-- pthread execution through `NUMTHREADS`; upstream currently parallelizes only
-  electrostatic calculations
-- native `linux/amd64` and `linux/arm64` images
+## Quick Start
+
+Use a nucleic acid structure in PDB format (`input.pdb`) and a fresh output path.
+
+```sh
+taf-qrnas-v0.3.2-r1 QRNA -i input.pdb -o refined.pdb
+```
+
+Check `refined.pdb` for the output structure and the terminal for progress and energy values.
 
 ## Usage
 
@@ -79,7 +65,7 @@ TAFFISH separator:
 taf-qrnas -- -i input.pdb -o refined.pdb -c qrnas.conf
 ```
 
-## Command Mode
+### Command Mode
 
 The two-line TAFFISH wrapper calls `QRNA` by default. Explicit command mode is
 recommended in documentation because every useful upstream invocation begins
@@ -92,7 +78,17 @@ taf-qrnas QRNA -i input.pdb -o refined.pdb
 `taf-qrnas --help` and `taf-qrnas --version` describe the TAFFISH wrapper.
 They do not invoke an upstream QRNAS help/version option.
 
-## Inputs
+### TAFFISH help
+
+```sh
+taf-qrnas-v0.3.2-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs
 
 | Input | Meaning | Notes |
 | --- | --- | --- |
@@ -106,7 +102,7 @@ the configuration file. The upstream example files are available at
 `/opt/qrnas/share/examples/configfile.txt` and
 `/opt/qrnas/share/examples/restraints.txt` inside the container.
 
-## Outputs
+### Outputs
 
 `-o FILE` selects the output PDB path. With `TRAJECTORY 0`, QRNAS overwrites
 that path at each `WRITEFREQ` checkpoint. With `TRAJECTORY 1`, it writes
@@ -114,7 +110,66 @@ numbered checkpoint files. Without `-o`, QRNAS derives an output name from the
 input PDB. Progress and energy values are written to the console, so redirect
 stdout and stderr when a persistent run log is needed.
 
-## Forcefield, Resources, and Platform
+## Technical Details
+
+Release: [v0.3.2-r1](https://github.com/taffish/qrnas/tree/v0.3.2-r1) · [Package manifest](https://github.com/taffish/qrnas/blob/7b11f17658e4a1a03bff6f00fa6dd718ffa8df0a/taffish.toml) · Image: `ghcr.io/taffish/qrnas:0.3.2-r1`
+
+<details>
+<summary>Package overview</summary>
+
+`qrnas` packages [QRNAS](https://github.com/sunandanmukherjee/QRNAS) for
+TAFFISH. QRNAS performs fine-grained energy minimization and restraint-guided
+refinement of nucleic-acid three-dimensional structures.
+
+Package identity:
+
+- name: `qrnas`
+- command: `taf-qrnas`
+- kind: `tool`
+- version: `0.3.2-r1`
+- container image: `ghcr.io/taffish/qrnas:0.3.2-r1`
+- default upstream command: `QRNA`
+- TAFFISH app license: Apache-2.0
+- upstream license: GPL-3.0-or-later
+- upstream release: `v0.3.2`
+
+</details>
+
+<details>
+<summary>What This App Packages</summary>
+
+The image builds the official `v0.3.2` source as a portable static executable
+with pthread support and provides the upstream `QRNA` command. The complete
+version-matched QRNAS forcefield is installed under
+`/opt/qrnas/share/forcefield`, and the container sets `QRNAS_FF_DIR`
+automatically.
+
+The image also retains the upstream README, example configuration and
+restraints files, GPL license, source provenance, and verified source archive.
+No TAFFISH-specific analysis wrapper changes QRNAS arguments or outputs.
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+This app supports the upstream QRNAS feature surface:
+
+- RNA, DNA, chimeric, and hybrid nucleic-acid PDB structures
+- the modified AMBER-derived forcefield, including upstream parameters for
+  107 modified nucleotides
+- default or configuration-file-driven minimization
+- explicit base-pair and distance restraints through a restraints file
+- dot-bracket secondary-structure restraints and PDB occupancy/B-factor based
+  positional restraints
+- pthread execution through `NUMTHREADS`; upstream currently parallelizes only
+  electrostatic calculations
+- native `linux/amd64` and `linux/arm64` images
+
+</details>
+
+<details>
+<summary>Forcefield, Resources, and Platform</summary>
 
 No external database, model download, or forcefield mount is required. The
 complete upstream forcefield is bundled and `QRNAS_FF_DIR` points to it. User
@@ -126,7 +181,10 @@ architectures, but only electrostatic calculations use pthreads. Set
 `NUMTHREADS` in the QRNAS configuration file; choose a value appropriate for
 the CPUs made available to the container.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 QRNAS refines an existing three-dimensional model. It does not predict a
 structure from sequence, perform secondary-structure prediction, replace a
@@ -144,7 +202,10 @@ release patch number. This app's `0.3.2` identity is fixed by the official
 `v0.3.2` tag, commit `2cb1e0ddcfebbe9d649356d5e1ed34cfd553dccf`, and source
 SHA-256 recorded in the image.
 
-## Reproducibility
+</details>
+
+<details>
+<summary>Reproducibility</summary>
 
 - upstream repository: <https://github.com/sunandanmukherjee/QRNAS>
 - upstream release: <https://github.com/sunandanmukherjee/QRNAS/releases/tag/v0.3.2>
@@ -154,7 +215,10 @@ SHA-256 recorded in the image.
 - image provenance: `/opt/qrnas/share/doc/qrnas/source.txt`
 - corresponding source: `/opt/qrnas/share/source/QRNAS-v0.3.2.tar.gz`
 
-## Testing
+</details>
+
+<details>
+<summary>Testing</summary>
 
 Independent offline smoke cases verify:
 
@@ -169,7 +233,13 @@ These tiny tests establish package integrity and a core execution path. They do
 not replace validation on production structures, every modified residue,
 complex restraints, long minimizations, or scientific quality benchmarks.
 
+</details>
+
 ## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-or-later.
 
 TAFFISH app packaging is Apache-2.0. QRNAS source, binary, and forcefield are
 distributed under GPL-3.0-or-later according to upstream; its license and exact
@@ -180,3 +250,7 @@ Research using QRNAS should cite:
 Stasiewicz J, Mukherjee S, Nithin C, Bujnicki JM. QRNAS: software tool for
 refinement of nucleic acid structures. BMC Structural Biology. 2019;19:5.
 doi: [`10.1186/s12900-019-0103-1`](https://doi.org/10.1186/s12900-019-0103-1).
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
