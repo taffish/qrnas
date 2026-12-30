@@ -8,6 +8,10 @@ QRNAS refines three-dimensional structures of RNA, DNA and nucleic acid hybrids.
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+QRNAS 0.3.2 provides the CPU-only `QRNA` command for refining existing 3D nucleic acid models. The complete force field is bundled and configured. The upstream usage banner shortens the version to 0.3.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
