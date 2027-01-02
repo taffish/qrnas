@@ -2,9 +2,14 @@
 
 QRNAS refines three-dimensional structures of RNA, DNA and nucleic acid hybrids.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+QRNAS is developed by the [QRNAS project](https://genesilico.pl/index.php/software/stand-alone/qrnas). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `qrnas` · `0.3.2-r1` · [Upstream](https://genesilico.pl/index.php/software/stand-alone/qrnas) · [TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `qrnas` · `0.3.2-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/qrnas) and [GHCR](https://github.com/taffish/qrnas/pkgs/container/qrnas).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
