@@ -8,7 +8,7 @@ QRNAS is developed by the [QRNAS project](https://genesilico.pl/index.php/softwa
 
 **TAFFISH Tool** · `qrnas` · `0.3.2-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/qrnas/0.3.2-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/qrnas) and [GHCR](https://github.com/taffish/qrnas/pkgs/container/qrnas).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
